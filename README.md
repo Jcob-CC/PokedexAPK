@@ -1,4 +1,4 @@
-# Pokédex Android App
+# Generation I Pokédex Android App
 
 <p align="center">
   <img src="assets/icon/app_icon.jpg" alt="App icon" width="160" style="border-radius: 24px;">
