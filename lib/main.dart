@@ -1,8 +1,15 @@
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-import 'screens/pokemon_list_screen.dart';
+import 'providers/favorites_provider.dart';
+import 'screens/home_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await Hive.openBox<String>('favorites');
+
   runApp(const MainApp());
 }
 
@@ -11,6 +18,13 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: PokemonListScreen());
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => FavoritesProvider(Hive.box<String>('favorites')),
+        ),
+      ],
+      child: const MaterialApp(home: HomeScreen()),
+    );
   }
 }

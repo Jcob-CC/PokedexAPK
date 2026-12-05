@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/pokemon.dart';
+import '../models/pokemon_detail.dart';
 
 class PokemonService {
   static final Uri _endpoint = Uri.parse(
@@ -29,5 +30,22 @@ class PokemonService {
           return Pokemon.fromJson(item);
         })
         .toList(growable: false);
+  }
+
+  Future<PokemonDetail> fetchPokemonDetail(String name) async {
+    final endpoint = Uri.https(
+      'pokeapi.co',
+      '/api/v2/pokemon/${Uri.encodeComponent(name)}',
+    );
+    final response = await http.get(endpoint);
+    if (response.statusCode != 200) {
+      throw Exception('PokéAPI request failed (${response.statusCode}).');
+    }
+
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('PokéAPI returned invalid Pokémon details.');
+    }
+    return PokemonDetail.fromJson(decoded);
   }
 }

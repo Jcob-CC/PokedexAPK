@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/pokemon.dart';
 import '../services/pokemon_service.dart';
+import 'pokemon_detail_screen.dart';
 
 const Color _darkRed = Color(0xFF5B0000);
 const Color _cardRed = Color(0xFF761010);
@@ -45,20 +46,6 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
       backgroundColor: _darkRed,
       foregroundColor: Colors.white,
       title: const Text('Pokédex'),
-      actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 12),
-          child: IconButton(
-            onPressed: () {},
-            tooltip: 'Favorites',
-            style: IconButton.styleFrom(
-              backgroundColor: _lightBlue,
-              foregroundColor: _buttonText,
-            ),
-            icon: const Icon(Icons.favorite_border),
-          ),
-        ),
-      ],
     );
   }
 
@@ -125,7 +112,15 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
     return Card(
       color: _cardRed,
       child: ListTile(
-        onTap: () {},
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  PokemonDetailScreen(pokemonName: pokemon.name),
+            ),
+          );
+        },
         leading: Text(
           '#${number.toString().padLeft(3, '0')}',
           style: const TextStyle(
