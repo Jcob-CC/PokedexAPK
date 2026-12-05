@@ -1,6 +1,9 @@
-## Setup
+# Kanto (Gen 1) Pokedex Android App
+Developed with the help of **PokeAPI.co**'s public API
 
-1. Install [Flutter](https://docs.flutter.dev/get-started/install) and Android Studio.
+## Development Setup
+
+1. Install Flutter and Android Studio.
 2. Select standard installation for Android Studio.
 3. Clone the repository and open it
 4. Install dependencies:
@@ -9,7 +12,7 @@
 flutter pub get
 ```
 
-## Run
+## Run and Debugging
 
 Connect your Android phone with a USB cable, enable **USB debugging** in its Developer options, and allow the USB debugging prompt on the phone. Then run:
 
