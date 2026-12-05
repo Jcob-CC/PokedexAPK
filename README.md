@@ -26,3 +26,13 @@ If Flutter shows any setup issues, run:
 ```bash
 flutter doctor
 ```
+
+If `flutter run` builds and installs the app but then reports
+`Error waiting for a debug connection: The log reader stopped unexpectedly`,
+restart the Android Debug Bridge (ADB) and run the app again:
+
+```bash
+adb kill-server
+adb start-server
+flutter run
+```
