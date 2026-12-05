@@ -1,4 +1,9 @@
-# Kanto (Gen 1) Pokedex Android App
+# Pokédex Android App
+
+<p align="center">
+  <img src="assets/icon/app_icon.jpg" alt="App icon" width="160" style="border-radius: 24px;">
+</p>
+
 Developed with the help of **PokeAPI.co**'s public API
 
 ## Development Setup
