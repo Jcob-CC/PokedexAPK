@@ -1,7 +1,7 @@
 ## Setup
 
 1. Install [Flutter](https://docs.flutter.dev/get-started/install) and Android Studio.
-2. Enable **Android SDK**, **Android SDK Command-line Tools**, and **Android Emulator** in Android Studio.
+2. Select standard installation for Android Studio.
 3. Clone the repository and open it
 4. Install dependencies:
 
@@ -11,7 +11,7 @@ flutter pub get
 
 ## Run
 
-Start an Android emulator then run:
+Connect your Android phone with a USB cable, enable **USB debugging** in its Developer options, and allow the USB debugging prompt on the phone. Then run:
 
 ```bash
 flutter devices
