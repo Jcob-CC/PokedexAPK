@@ -6,7 +6,7 @@
 
 Developed with the help of **PokeAPI.co**'s public API
 
-A Flutter Android Pokédex app for browsing Generation I Pokémon, viewing API-powered details, and saving favorites locally with Hive.
+A Flutter Android Pokédex app for browsing Generation I Pokémon online or offline, with cached API data and favorite Pokémons saving.
 
 ## Development Setup
 
