@@ -21,7 +21,7 @@ class PokemonDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) =>
-          PokemonDetailProvider(PokemonService())
+          PokemonDetailProvider(context.read<PokemonService>())
             ..fetchPokemonDetail(pokemonName),
       child: _PokemonDetailView(pokemonName: pokemonName),
     );
@@ -59,55 +59,86 @@ class _PokemonDetailView extends StatelessWidget {
           ),
         ],
       ),
-      body: Consumer<PokemonDetailProvider>(
-        builder: (context, provider, _) {
+      body: Consumer2<PokemonDetailProvider, PokemonService>(
+        builder: (context, provider, service, _) {
           if (provider.isLoading) {
-            return const Center(
-              child: CircularProgressIndicator(color: _lightBlue),
-            );
+            return _buildLoadingState(isOffline: service.isOffline);
           }
           if (provider.error != null) {
-            return _buildErrorState(provider);
+            return _buildErrorState(provider, isOffline: service.isOffline);
           }
           final pokemon = provider.pokemon;
           if (pokemon == null) {
             return const SizedBox.shrink();
           }
-          return _buildDetails(pokemon);
+          return _buildDetails(
+            pokemon,
+            isCached: provider.isCached,
+            isOffline: service.isOffline,
+          );
         },
       ),
     );
   }
 
-  Widget _buildErrorState(PokemonDetailProvider provider) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'Could not load Pokémon details.\n${provider.error}',
-            style: TextStyle(color: Colors.white),
+  Widget _buildLoadingState({required bool isOffline}) {
+    return Column(
+      children: [
+        if (isOffline) _buildOfflineIndicator(),
+        const Expanded(
+          child: Center(
+            child: CircularProgressIndicator(color: _lightBlue),
           ),
-          const SizedBox(height: 8),
-          ElevatedButton(
-            onPressed: () => provider.fetchPokemonDetail(pokemonName),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _lightBlue,
-              foregroundColor: _buttonText,
-            ),
-            child: const Text('Retry'),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  Widget _buildDetails(PokemonDetail pokemon) {
+  Widget _buildErrorState(
+    PokemonDetailProvider provider, {
+    required bool isOffline,
+  }) {
+    return Column(
+      children: [
+        if (isOffline) _buildOfflineIndicator(),
+        Expanded(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Could not load Pokémon details.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 8),
+                ElevatedButton(
+                  onPressed: () => provider.fetchPokemonDetail(pokemonName),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _lightBlue,
+                    foregroundColor: _buttonText,
+                  ),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDetails(
+    PokemonDetail pokemon, {
+    required bool isCached,
+    required bool isOffline,
+  }) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (isOffline) _buildOfflineIndicator(),
           _buildImage(pokemon.imageUrl),
           Text(
             '${pokemon.displayName}  #${pokemon.id.toString().padLeft(3, '0')}',
@@ -118,6 +149,15 @@ class _PokemonDetailView extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          if (isCached)
+            const Padding(
+              padding: EdgeInsets.only(top: 4),
+              child: Text(
+                'cached',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _lightBlue, fontSize: 12),
+              ),
+            ),
           const SizedBox(height: 16),
           _buildTypes(pokemon.types),
           const SizedBox(height: 16),
@@ -135,6 +175,19 @@ class _PokemonDetailView extends StatelessWidget {
           const SizedBox(height: 8),
           _buildStats(pokemon.stats),
         ],
+      ),
+    );
+  }
+
+  Widget _buildOfflineIndicator() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      color: _lightBlue,
+      child: const Text(
+        'Offline - showing saved data',
+        textAlign: TextAlign.center,
+        style: TextStyle(color: _buttonText, fontWeight: FontWeight.bold),
       ),
     );
   }

@@ -10,22 +10,30 @@ class PokemonDetailProvider extends ChangeNotifier {
   PokemonDetail? _pokemon;
   String? _error;
   bool _isLoading = false;
+  bool _isFromCache = false;
+  bool _isCached = false;
   bool _disposed = false;
 
   PokemonDetail? get pokemon => _pokemon;
   String? get error => _error;
   bool get isLoading => _isLoading;
+  bool get isFromCache => _isFromCache;
+  bool get isCached => _isCached;
 
   Future<void> fetchPokemonDetail(String name) async {
     _isLoading = true;
     _error = null;
     _pokemon = null;
+    _isFromCache = false;
+    _isCached = false;
     notifyListeners();
 
     try {
-      final pokemon = await _pokemonService.fetchPokemonDetail(name);
+      final result = await _pokemonService.fetchPokemonDetail(name);
       if (!_disposed) {
-        _pokemon = pokemon;
+        _pokemon = result.pokemon;
+        _isFromCache = result.isFromCache;
+        _isCached = true;
       }
     } catch (error) {
       if (!_disposed) {

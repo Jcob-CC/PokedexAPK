@@ -6,12 +6,13 @@
 
 Developed with the help of **PokeAPI.co**'s public API
 
+A Flutter Android Pokédex app for browsing Generation I Pokémon, viewing API-powered details, and saving favorites locally with Hive.
+
 ## Development Setup
 
 1. Install Flutter and Android Studio.
-2. Select standard installation for Android Studio.
-3. Clone the repository and open it
-4. Install dependencies:
+2. Clone the repository and open it
+3. Install dependencies:
 
 ```bash
 flutter pub get
@@ -41,3 +42,7 @@ adb kill-server
 adb start-server
 flutter run
 ```
+
+## Offline behavior
+
+The app saves the Pokémon list and details locally. It refreshes from PokéAPI when possible and uses saved data if a request fails. Once a Pokémon's details are saved, its list entry and detail page show a `cached` marker. A failed list or detail request shows an offline notice; any successful request clears it.
