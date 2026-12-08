@@ -66,10 +66,6 @@ flutter run
 | --- | --- |
 | <img src="assets/screenshots/online-list.jpg" alt="Online Pokémon list" width="220"> | <img src="assets/screenshots/online-details.jpg" alt="Online Pokémon details" width="220"> |
 
-### Favorites
-
-<img src="assets/screenshots/favorites.jpg" alt="Favorites screen" width="220">
-
 ### Offline browsing
 
 | Offline Pokémon list | Offline Pokémon details |
@@ -82,4 +78,6 @@ flutter run
 | --- | --- |
 | <img src="assets/screenshots/failed-details.jpg" alt="Failed Pokémon details request" width="220"> | <img src="assets/screenshots/failed-list.jpg" alt="Failed Pokémon list request" width="220"> |
 
-The screenshots folder does not currently include a separate loading-state capture.
+### Favorites
+
+<img src="assets/screenshots/favorites.jpg" alt="Favorites screen" width="220">
