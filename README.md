@@ -1,41 +1,56 @@
 # Generation I Pokédex Android App
 
 <p align="center">
-  <img src="assets/icon/app_icon.jpg" alt="App icon" width="160" style="border-radius: 24px;">
+  <img src="assets/icon/app_icon.jpg" alt="Pokédex app icon" width="160" style="border-radius: 24px;">
 </p>
 
-Developed with the help of **PokeAPI.co**'s public API
+A Flutter Android Pokédex for browsing the original 151 Pokémon. Explore Pokémon details, save favorites, and continue browsing previously loaded data when offline.
 
-A Flutter Android Pokédex app for browsing Generation I Pokémon online or offline, with cached API data and favorite Pokémons saving.
+## API Used
 
-## Development Setup
+The app uses the public [PokéAPI](https://pokeapi.co/), including its [Pokémon endpoint](https://pokeapi.co/api/v2/pokemon?limit=151), to retrieve the Generation I Pokémon list and details.
 
-1. Install Flutter and Android Studio.
-2. Clone the repository and open it
-3. Install dependencies:
+## Features
+
+- Browse the Generation I Pokémon list and open individual Pokémon detail pages.
+- View Pokémon information and artwork on the detail page.
+- Add and remove favorites, which are saved locally between sessions.
+- Cache the Pokémon list and loaded details for offline use. When a request fails, saved data is shown where available, with an offline notice; cached details are marked in the app.
+- Show loading and error states when fetching list or detail data.
+
+## Team Contributions
+
+| Member | Contributions |
+| --- | --- |
+| Celestino | GitHub management, PokéAPI integration, and offline caching |
+| Bendoy | Favorites feature, Pokémon detail views, and user interface design |
+
+## How to Run
+
+### Requirements
+
+- Flutter SDK
+- Android Studio with an Android emulator, or an Android phone with USB debugging enabled
+
+### Setup and launch
+
+Clone the repository, install its dependencies, and launch the app:
 
 ```bash
+git clone https://github.com/Jcob-CC/adtfinals_apk.git
+cd adtfinals_apk
 flutter pub get
-```
-
-## Run and Debugging
-
-Connect your Android phone with a USB cable, enable **USB debugging** in its Developer options, and allow the USB debugging prompt on the phone. Then run:
-
-```bash
 flutter devices
 flutter run
 ```
 
-If Flutter shows any setup issues, run:
+If Flutter reports setup problems, run:
 
 ```bash
 flutter doctor
 ```
 
-If `flutter run` builds and installs the app but then reports
-`Error waiting for a debug connection: The log reader stopped unexpectedly`,
-restart the Android Debug Bridge (ADB) and run the app again:
+If `flutter run` installs the app but reports `Error waiting for a debug connection: The log reader stopped unexpectedly`, restart the Android Debug Bridge and try again:
 
 ```bash
 adb kill-server
@@ -43,6 +58,28 @@ adb start-server
 flutter run
 ```
 
-## Offline behavior
+## Screenshots
 
-The app saves the Pokémon list and details locally. It refreshes from PokéAPI when possible and uses saved data if a request fails. Once a Pokémon's details are saved, its list entry and detail page show a `cached` marker. A failed list or detail request shows an offline notice; any successful request clears it.
+### Online browsing
+
+| Pokémon list | Pokémon details |
+| --- | --- |
+| ![Online Pokémon list](assets/screenshots/online-list.jpg) | ![Online Pokémon details](assets/screenshots/online-details.jpg) |
+
+### Favorites
+
+![Favorites screen](assets/screenshots/favorites.jpg)
+
+### Offline browsing
+
+| Offline Pokémon list | Offline Pokémon details |
+| --- | --- |
+| ![Offline Pokémon list](assets/screenshots/offline-list.jpg) | ![Offline Pokémon details](assets/screenshots/offline-details.jpg) |
+
+### Request errors
+
+| Failed detail request | Failed list request |
+| --- | --- |
+| ![Failed Pokémon details request](assets/screenshots/failed-details.jpg) | ![Failed Pokémon list request](assets/screenshots/failed-list.jpg) |
+
+The screenshots folder does not currently include a separate loading-state capture.
