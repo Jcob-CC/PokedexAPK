@@ -64,22 +64,22 @@ flutter run
 
 | Pokémon list | Pokémon details |
 | --- | --- |
-| ![Online Pokémon list](assets/screenshots/online-list.jpg) | ![Online Pokémon details](assets/screenshots/online-details.jpg) |
+| <img src="assets/screenshots/online-list.jpg" alt="Online Pokémon list" width="220"> | <img src="assets/screenshots/online-details.jpg" alt="Online Pokémon details" width="220"> |
 
 ### Favorites
 
-![Favorites screen](assets/screenshots/favorites.jpg)
+<img src="assets/screenshots/favorites.jpg" alt="Favorites screen" width="220">
 
 ### Offline browsing
 
 | Offline Pokémon list | Offline Pokémon details |
 | --- | --- |
-| ![Offline Pokémon list](assets/screenshots/offline-list.jpg) | ![Offline Pokémon details](assets/screenshots/offline-details.jpg) |
+| <img src="assets/screenshots/offline-list.jpg" alt="Offline Pokémon list" width="220"> | <img src="assets/screenshots/offline-details.jpg" alt="Offline Pokémon details" width="220"> |
 
 ### Request errors
 
 | Failed detail request | Failed list request |
 | --- | --- |
-| ![Failed Pokémon details request](assets/screenshots/failed-details.jpg) | ![Failed Pokémon list request](assets/screenshots/failed-list.jpg) |
+| <img src="assets/screenshots/failed-details.jpg" alt="Failed Pokémon details request" width="220"> | <img src="assets/screenshots/failed-list.jpg" alt="Failed Pokémon list request" width="220"> |
 
 The screenshots folder does not currently include a separate loading-state capture.
